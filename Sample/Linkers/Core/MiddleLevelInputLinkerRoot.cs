@@ -25,8 +25,11 @@ namespace DingoLevelBasedInputSystem.Sample.Linkers.Core
         // participate in the same middle-level gate as uGUI input fields.
         public void SetUiFocus(object owner, bool focused)
         {
-            if (focused) { _uiFocusOwners.Add(owner); }
-            else { _uiFocusOwners.Remove(owner); }
+            if (focused)
+                _uiFocusOwners.Add(owner);
+            else
+                _uiFocusOwners.Remove(owner);
+
             UpdateCheckEventSystem(true);
         }
 
@@ -38,7 +41,7 @@ namespace DingoLevelBasedInputSystem.Sample.Linkers.Core
             {
                 linker.Link(inputControllersModel, _middleLevelSourceInput);
             }
-         
+
             CoroutineParent.AddLateUpdater(this, UpdateCheckEventSystem, CoroutineOrderLayers.MAX_PRIORITY_SPECIAL);
             return _middleLevelSourceInput;
         }
@@ -46,18 +49,16 @@ namespace DingoLevelBasedInputSystem.Sample.Linkers.Core
         public static bool IsFocused => Instance._isFocused;
         public static bool IsOverUIArea => Instance._isOverSafeArea;
         public static bool IsAnyUIUnderPointer => IsFocused || IsOverUIArea;
-        
+
         public static void ForceCheckFocused() => Instance.UpdateCheckEventSystem(false);
         private void UpdateCheckEventSystem() => UpdateCheckEventSystem(true);
-        
+
         private void UpdateCheckEventSystem(bool manageInputSystemActiveness)
         {
             var selectedGameObject = _eventSystem.currentSelectedGameObject;
             _isOverSafeArea = RaycastSafetyArea.CheckOverSafetyArea();
-            _isFocused = _uiFocusOwners.Count > 0 || _eventSystem.isFocused &&
-                         selectedGameObject != null && 
-                         IsGameObjectSelectedToInput(selectedGameObject);
-            
+            _isFocused = _uiFocusOwners.Count > 0 || _eventSystem.isFocused && selectedGameObject != null && IsGameObjectSelectedToInput(selectedGameObject);
+
             if (!manageInputSystemActiveness || _middleLevelSourceInput == null)
                 return;
             if (!_isFocused)
