@@ -1,0 +1,16 @@
+{
+  "name": "DingoLevelBasedInputSystem.Samples",
+  "references": [
+    "DingoLevelBasedInputSystem",
+    "DingoProjectAppStructure",
+    "AppStructure",
+    "BindAssembly",
+    "Dingo.UnityExtensions",
+    "Unity.InputSystem",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false
+}

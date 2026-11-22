@@ -1,0 +1,12 @@
+{
+  "name": "DingoLevelBasedInputSystem",
+  "references": [
+    "DingoProjectAppStructure",
+    "AppStructure",
+    "BindAssembly",
+    "Dingo.UnityExtensions",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "autoReferenced": true
+}
